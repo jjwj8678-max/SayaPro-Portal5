@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Saya Pro Portal — لوحة إدارة الاشتراكات</title>
+  <style>
+    :root {
+      --bg-1: #08090d;
+      --bg-2: #12151f;
+      --gold: #f0ca75;
+      --gold-deep: #c48b28;
+      --green: #4ade80;
+      --red: #fb7185;
+      --blue: #7dd3fc;
+      --text: rgba(255, 252, 245, 0.96);
+      --muted: rgba(255, 245, 228, 0.62);
+      --glass: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
+      --border: rgba(255, 255, 255, 0.16);
+      --border-top: rgba(255, 255, 255, 0.42);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Arabic", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at 20% 10%, #241b0e 0%, #0d1018 45%, #07080c 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      border-radius: 22px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff4d4;
+      background: linear-gradient(135deg, #2d200c 0%, #7d591f 50%, #d49d3a 85%, #3d2a0d 100%);
+      border: 1px solid rgba(255, 226, 150, 0.72);
+      box-shadow: 0 4px 16px rgba(212, 157, 58, 0.36);
+    }
+    .topbar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 17px; font-weight: 800; }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d382 0%, #c88f2d 60%, #f1ca70 100%);
+      color: #1a1103;
+      border-color: rgba(255, 240, 194, 0.85);
+      box-shadow: 0 8px 22px rgba(212, 157, 58, 0.35);
+    }
+    .btn-danger { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.38); color: #fda4af; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; }
+
+    /* LOGIN SCREEN */
+    .login-wrap { min-height: 85vh; display: flex; align-items: center; justify-content: center; }
+    .login-card { width: 100%; max-width: 390px; padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(0, 0, 0, 0.34);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--gold); }
+
+    /* KPI STATS */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+    .stat-label { font-size: 11.5px; color: var(--muted); }
+    .stat-val { font-size: 24px; font-weight: 800; }
+
+    /* GENERATOR */
+    .panel { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--gold); display: flex; align-items: center; justify-content: space-between; }
+    .plan-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: linear-gradient(135deg, rgba(240, 202, 117, 0.30), rgba(196, 139, 40, 0.20));
+      border-color: var(--gold);
+      color: #fff6de;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .result-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(240, 202, 117, 0.14), rgba(0, 0, 0, 0.36));
+      border: 1px solid rgba(240, 202, 117, 0.48);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .result-box.show { display: flex; }
+    .code-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff3cf;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* SEARCH & LIST */
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-row .input { flex: 1; min-width: 220px; }
+    .sub-list { display: flex; flex-direction: column; gap: 10px; }
+    .sub-card {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sub-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .status-tag { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .st-active { background: rgba(74, 222, 128, 0.16); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.42); }
+    .st-unused { background: rgba(240, 202, 117, 0.16); color: #fde68a; border: 1px solid rgba(240, 202, 117, 0.42); }
+    .st-expired { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .st-revoked { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.42); }
+    .sub-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 12px; font-size: 12px; color: var(--muted); }
+    .sub-meta strong { color: var(--text); font-weight: 700; }
+    .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 18, 26, 0.94);
+      border: 1px solid rgba(240, 202, 117, 0.55);
+      color: #fff6de;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <div class="glass login-card">
+      <div><span class="pro-badge" dir="ltr">&#10022; SAYA PRO PORTAL</span></div>
+      <h2 style="font-size:20px;font-weight:800;">لوحة إدارة الاشتراكات</h2>
+      <p style="font-size:12.5px;color:var(--muted);">أدخل كلمة مرور المطور للتحكم بتوليد وتتبع أكواد Saya Pro</p>
+      <input id="passInput" type="password" class="input" placeholder="كلمة المرور..." />
+      <button id="loginBtn" type="button" class="btn btn-gold" style="width:100%;padding:12px;">دخول اللوحة</button>
+      <div style="font-size:11px;color:var(--muted);" dir="ltr">Developed by Saya &bull; @Sayaier</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashView" class="container hidden">
+    <header class="glass topbar">
+      <div class="brand">
+        <span class="pro-badge" dir="ltr">&#10022; SAYA PRO</span>
+        <h1>لوحة الاشتراكات الحية</h1>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="refreshBtn" type="button" class="btn btn-sm">تحديث</button>
+        <button id="logoutBtn" type="button" class="btn btn-sm btn-danger">خروج</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="glass stat-card"><div class="stat-label">إجمالي الأكواد</div><div id="stTotal" class="stat-val">0</div></div>
+      <div class="glass stat-card"><div class="stat-label">اشتراكات نشطة الآن</div><div id="stActive" class="stat-val" style="color:var(--green);">0</div></div>
+      <div class="glass stat-card"><div class="stat-label">أكواد جاهزة (غير مستخدمة)</div><div id="stUnused" class="stat-val" style="color:var(--gold);">0</div></div>
+      <div class="glass stat-card"><div class="stat-label">منتهية / موقوفة</div><div id="stInactive" class="stat-val" style="color:var(--red);">0</div></div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-title"><span>توليد كود اشتراك جديد</span><span style="font-size:11px;color:var(--muted);">يُولّد كود التفعيل + الكود الثانوي تلقائياً</span></div>
+      <div class="plan-pills" id="planPills">
+        <button type="button" class="pill active" data-plan="M1">شهري (30 يوم)</button>
+        <button type="button" class="pill" data-plan="M3">3 أشهر (90 يوم)</button>
+        <button type="button" class="pill" data-plan="Y1">سنوي (365 يوم)</button>
+        <button type="button" class="pill" data-plan="LT">مدى الحياة</button>
+        <button type="button" class="pill" data-plan="CUSTOM">مدة مخصصة</button>
+      </div>
+      <div class="form-grid">
+        <input id="custName" type="text" class="input" placeholder="اسم العميل (اختياري)..." />
+        <input id="custTg" type="text" class="input" dir="ltr" placeholder="Telegram @username (اختياري)" />
+        <input id="customDays" type="number" min="1" class="input hidden" placeholder="عدد الأيام (مثلاً: 14)" />
+        <input id="custNotes" type="text" class="input" placeholder="ملاحظة (مثلاً: زين كاش)..." />
+      </div>
+      <button id="genBtn" type="button" class="btn btn-gold" style="padding:12px;font-size:14px;">✦ توليد كود الاشتراك الآن</button>
+
+      <div id="genResult" class="result-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-size:11px;color:var(--muted);">كود التفعيل (أرسله للعميل):</div>
+            <div id="resCode" class="code-mono"></div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--muted);">الكود الثانوي للتتبع:</div>
+            <div id="resMemberId" class="code-mono" style="color:var(--blue);"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="copyCodeBtn" type="button" class="btn btn-sm btn-gold">نسخ الكود</button>
+          <button id="copyMsgBtn" type="button" class="btn btn-sm">نسخ رسالة جاهزة للعميل</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-title"><span>بحث ومتابعة الاشتراكات</span><span id="liveCount" style="font-size:11.5px;color:var(--muted);"></span></div>
+      <div class="search-row">
+        <input id="searchInput" type="text" class="input" placeholder="ابحث بالكود الثانوي (ID-...) أو كود التفعيل أو اسم العميل أو يوزر التليجرام..." />
+      </div>
+      <div class="plan-pills" id="filterPills">
+        <button type="button" class="pill active" data-st="all">الكل</button>
+        <button type="button" class="pill" data-st="active">نشط ومفعّل</button>
+        <button type="button" class="pill" data-st="unused">غير مستخدم</button>
+        <button type="button" class="pill" data-st="expired">منتهي</button>
+        <button type="button" class="pill" data-st="revoked">موقوف</button>
+      </div>
+      <div id="subList" class="sub-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'saya_pro_admin_token';
+    let selectedPlan = 'M1';
+    let selectedFilter = 'all';
+    let lastGenerated = null;
+    let pollTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+    function setToken(t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      const tok = getToken();
+      if (tok) headers['Authorization'] = 'Bearer ' + tok;
+      const res = await fetch(path, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && path !== '/api/admin/login') {
+        setToken('');
+        showLogin();
+      }
+      return { status: res.status, data };
+    }
+
+    function showLogin() {
+      if (pollTimer) clearInterval(pollTimer);
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('dashView').classList.add('hidden');
+    }
+
+    function showDash() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashView').classList.remove('hidden');
+      loadKeys();
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => loadKeys(true), 15000);
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const password = document.getElementById('passInput').value;
+      const { status, data } = await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
+      if (status === 200 && data.token) {
+        setToken(data.token);
+        document.getElementById('passInput').value = '';
+        showDash();
+        showToast('تم تسجيل الدخول بنجاح');
+      } else {
+        showToast(data.message || 'كلمة المرور غير صحيحة');
+      }
+    });
+    document.getElementById('passInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => { setToken(''); showLogin(); });
+    document.getElementById('refreshBtn').addEventListener('click', () => { loadKeys(); showToast('تم تحديث القائمة'); });
+
+    document.getElementById('planPills').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill');
+      if (!b) return;
+      selectedPlan = b.dataset.plan;
+      document.querySelectorAll('#planPills .pill').forEach(p => p.classList.toggle('active', p === b));
+      document.getElementById('customDays').classList.toggle('hidden', selectedPlan !== 'CUSTOM');
+    });
+
+    document.getElementById('genBtn').addEventListener('click', async () => {
+      const payload = {
+        plan: selectedPlan,
+        customDays: Number(document.getElementById('customDays').value || 0),
+        customerName: document.getElementById('custName').value.trim(),
+        customerTelegram: document.getElementById('custTg').value.trim(),
+        notes: document.getElementById('custNotes').value.trim()
+      };
+      const { status, data } = await api('/api/admin/keys', { method: 'POST', body: JSON.stringify(payload) });
+      if (status === 201 && data.created && data.created[0]) {
+        lastGenerated = data.created[0];
+        document.getElementById('resCode').textContent = lastGenerated.code;
+        document.getElementById('resMemberId').textContent = lastGenerated.memberId;
+        document.getElementById('genResult').classList.add('show');
+        document.getElementById('custName').value = '';
+        document.getElementById('custTg').value = '';
+        document.getElementById('custNotes').value = '';
+        showToast('تم توليد كود الاشتراك بنجاح!');
+        loadKeys();
+      } else {
+        showToast(data.message || 'تعذّر توليد الكود');
+      }
+    });
+
+    function copyText(txt, msg) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg || 'تم النسخ')).catch(() => showToast('انسخ النص يدوياً'));
+    }
+
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      if (lastGenerated) copyText(lastGenerated.code, 'تم نسخ كود التفعيل');
+    });
+    document.getElementById('copyMsgBtn').addEventListener('click', () => {
+      if (!lastGenerated) return;
+      const msg = `✦ مرحباً بك في Saya Music PRO!\n\nكود التفعيل الخاص بك:\n${lastGenerated.code}\n\nالباقة: ${lastGenerated.planLabel}\nالكود الثانوي للمراجعة: ${lastGenerated.memberId}\n\nطريقة التفعيل:\nافتح تطبيق Saya Music ← الإعدادات ← العضوية الملكية (Saya Pro) ← الصق الكود واضغط تفعيل.\n\nDeveloped by Saya • @Sayaier`;
+      copyText(msg, 'تم نسخ رسالة التفعيل الجاهزة');
+    });
+
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill');
+      if (!b) return;
+      selectedFilter = b.dataset.st;
+      document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.toggle('active', p === b));
+      loadKeys();
+    });
+
+    let searchDeb = null;
+    document.getElementById('searchInput').addEventListener('input', () => {
+      clearTimeout(searchDeb);
+      searchDeb = setTimeout(() => loadKeys(), 220);
+    });
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return d.toLocaleDateString('ar-IQ') + ' ' + d.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function statusBadge(st) {
+      if (st === 'active') return '<span class="status-tag st-active">● تم الاستخدام • اشتراك نشط</span>';
+      if (st === 'unused') return '<span class="status-tag st-unused">◌ غير مستخدم بعد</span>';
+      if (st === 'expired') return '<span class="status-tag st-expired">منتهي الصلاحية</span>';
+      return '<span class="status-tag st-revoked">موقوف</span>';
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    async function loadKeys(silent) {
+      const q = encodeURIComponent(document.getElementById('searchInput').value.trim());
+      const { status, data } = await api(`/api/admin/keys?status=${selectedFilter}&q=${q}`);
+      if (status !== 200 || !data.ok) return;
+
+      document.getElementById('stTotal').textContent = data.stats.total;
+      document.getElementById('stActive').textContent = data.stats.active;
+      document.getElementById('stUnused').textContent = data.stats.unused;
+      document.getElementById('stInactive').textContent = data.stats.expired + data.stats.revoked;
+      document.getElementById('liveCount').textContent = `النتائج: ${data.items.length}`;
+
+      const list = document.getElementById('subList');
+      if (!data.items.length) {
+        list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px;">لا توجد اشتراكات مطابقة للبحث.</div>';
+        return;
+      }
+
+      list.innerHTML = data.items.map(it => {
+        const rem = it.status === 'active'
+          ? (it.remainingDays === -1 ? 'مدى الحياة' : `متبقي ${it.remainingDays} يوم`)
+          : '—';
+        return `
+          <div class="sub-card">
+            <div class="sub-head">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="code-mono">${esc(it.code)}</span>
+                <span class="code-mono" style="font-size:12.5px;color:var(--blue);background:rgba(125,211,252,0.12);padding:3px 9px;border-radius:8px;border:1px solid rgba(125,211,252,0.32);">${esc(it.memberId)}</span>
+              </div>
+              ${statusBadge(it.status)}
+            </div>
+            <div class="sub-meta">
+              <div>الباقة: <strong>${esc(it.planLabel)}</strong></div>
+              <div>العميل: <strong>${esc(it.customerName || 'غير محدد')} ${esc(it.customerTelegram || '')}</strong></div>
+              <div>المتبقي: <strong style="color:var(--gold);">${rem}</strong></div>
+              <div>تاريخ التفعيل: <strong>${fmtDate(it.activatedAt)}</strong></div>
+              <div>تاريخ الانتهاء: <strong>${it.expiresAt ? fmtDate(it.expiresAt) : (it.activatedAt ? 'مدى الحياة' : '—')}</strong></div>
+              <div>إيميل التطبيق: <strong>${esc(it.userEmail || '—')}</strong></div>
+              ${it.notes ? `<div>ملاحظة: <strong>${esc(it.notes)}</strong></div>` : ''}
+            </div>
+            <div class="sub-actions">
+              <button class="btn btn-sm" onclick="copyText('${esc(it.code)}','تم نسخ الكود')">نسخ الكود</button>
+              <button class="btn btn-sm" onclick="copyText('${esc(it.memberId)}','تم نسخ الكود الثانوي')">نسخ ID</button>
+              <button class="btn btn-sm" onclick="extendKey('${esc(it.id)}')">تمديد +30 يوم</button>
+              ${it.deviceId ? `<button class="btn btn-sm" onclick="unbindKey('${esc(it.id)}')">فك ربط الجهاز</button>` : ''}
+              <button class="btn btn-sm ${it.revoked ? 'btn-gold' : 'btn-danger'}" onclick="toggleKey('${esc(it.id)}')">${it.revoked ? 'إعادة تفعيل' : 'إيقاف'}</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteKey('${esc(it.id)}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function extendKey(id) {
+      const { status } = await api(`/api/admin/keys/${id}/extend`, { method: 'PATCH', body: JSON.stringify({ days: 30 }) });
+      if (status === 200) { showToast('تم تمديد الاشتراك +30 يوم'); loadKeys(); }
+    }
+    async function unbindKey(id) {
+      const { status } = await api(`/api/admin/keys/${id}/unbind`, { method: 'PATCH' });
+      if (status === 200) { showToast('تم فك ربط الجهاز بنجاح'); loadKeys(); }
+    }
+    async function toggleKey(id) {
+      const { status } = await api(`/api/admin/keys/${id}/toggle`, { method: 'PATCH' });
+      if (status === 200) { showToast('تم تحديث حالة الاشتراك'); loadKeys(); }
+    }
+    async function deleteKey(id) {
+      if (!confirm('هل تريد حذف هذا الاشتراك نهائياً؟')) return;
+      const { status } = await api(`/api/admin/keys/${id}`, { method: 'DELETE' });
+      if (status === 200) { showToast('تم الحذف'); loadKeys(); }
+    }
+
+    if (getToken()) showDash();
+    else showLogin();
+  </script>
+</body>
+</html>

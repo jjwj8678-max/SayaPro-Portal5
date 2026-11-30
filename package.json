@@ -1,0 +1,12 @@
+{
+  "name": "saya-pro-portal",
+  "version": "1.0.0",
+  "description": "Saya Music Pro — Subscription Key Generator, Live Activation API & Admin Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
