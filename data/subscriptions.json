@@ -1,24 +1,6 @@
 {
   "keys": [
     {
-      "id": "de6a80f8-ac7b-4eb8-807b-dac232a2a3e9",
-      "code": "SAYA-Y1-B2RK-KJ9P",
-      "memberId": "ID-869704",
-      "plan": "Y1",
-      "planLabel": "سنوي (365 يوم)",
-      "days": 365,
-      "customerName": "تي",
-      "customerTelegram": "",
-      "notes": "",
-      "userEmail": "jjwj8678@gmail.com",
-      "deviceId": "",
-      "revoked": true,
-      "createdAt": "2026-11-30T12:07:14.804Z",
-      "activatedAt": "2026-11-30T12:08:29.910Z",
-      "expiresAt": "2027-11-30T12:08:29.910Z",
-      "lastCheckAt": "2026-11-30T12:08:29.910Z"
-    },
-    {
       "id": "7dcebd70-aa08-45d3-b699-e822ed28004a",
       "code": "SAYA-M1-PTTH-HFHL",
       "memberId": "ID-412460",
