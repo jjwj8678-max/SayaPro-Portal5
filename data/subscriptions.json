@@ -35,6 +35,24 @@
       "activatedAt": "2026-11-30T13:27:50.578Z",
       "expiresAt": "2026-12-30T13:27:50.578Z",
       "lastCheckAt": "2026-11-30T13:27:50.578Z"
+    },
+    {
+      "id": "d5bdc5d4-73bf-4ba4-b705-1443322de20c",
+      "code": "SAYA-LT-SHDM-7BLU",
+      "memberId": "ID-135090",
+      "plan": "LT",
+      "planLabel": "مدى الحياة",
+      "days": 0,
+      "customerName": "ابو حية",
+      "customerTelegram": "",
+      "notes": "",
+      "userEmail": "",
+      "deviceId": "",
+      "revoked": false,
+      "createdAt": "2026-11-30T16:19:29.970Z",
+      "activatedAt": null,
+      "expiresAt": null,
+      "lastCheckAt": null
     }
   ]
 }
