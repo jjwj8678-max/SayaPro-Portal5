@@ -30,7 +30,7 @@
       "notes": "ب7 ماستر",
       "userEmail": "jjwj8678@gmail.com",
       "deviceId": "AND-67241197a0a22f79",
-      "revoked": false,
+      "revoked": true,
       "createdAt": "2026-11-30T13:27:29.655Z",
       "activatedAt": "2026-11-30T13:27:50.578Z",
       "expiresAt": "2026-12-30T13:27:50.578Z",
