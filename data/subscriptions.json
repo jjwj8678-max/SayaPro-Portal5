@@ -1,0 +1,22 @@
+{
+  "keys": [
+    {
+      "id": "ca22ddeb-db17-4c26-8b42-c160768c7d0a",
+      "code": "SAYA-M1-DUFU-PSTH",
+      "memberId": "ID-478680",
+      "plan": "M1",
+      "planLabel": "شهري (30 يوم)",
+      "days": 30,
+      "customerName": "و",
+      "customerTelegram": "",
+      "notes": "",
+      "userEmail": "",
+      "deviceId": "",
+      "revoked": false,
+      "createdAt": "2026-11-30T11:46:08.387Z",
+      "activatedAt": null,
+      "expiresAt": null,
+      "lastCheckAt": null
+    }
+  ]
+}
