@@ -1,22 +1,3 @@
 {
-  "keys": [
-    {
-      "id": "7dcebd70-aa08-45d3-b699-e822ed28004a",
-      "code": "SAYA-M1-PTTH-HFHL",
-      "memberId": "ID-412460",
-      "plan": "M1",
-      "planLabel": "شهري (30 يوم)",
-      "days": 30,
-      "customerName": "ابو حية",
-      "customerTelegram": "",
-      "notes": "ب7 ماستر",
-      "userEmail": "jjwj8678@gmail.com",
-      "deviceId": "AND-67241197a0a22f79",
-      "revoked": true,
-      "createdAt": "2026-11-30T13:27:29.655Z",
-      "activatedAt": "2026-11-30T13:27:50.578Z",
-      "expiresAt": "2026-12-30T13:27:50.578Z",
-      "lastCheckAt": "2026-11-30T13:27:50.578Z"
-    }
-  ]
+  "keys": []
 }
