@@ -30,7 +30,7 @@
       "notes": "تجربة",
       "userEmail": "jjwj8678@gmail.com",
       "deviceId": "",
-      "revoked": false,
+      "revoked": true,
       "createdAt": "2026-11-30T12:12:01.388Z",
       "activatedAt": "2026-11-30T12:12:15.181Z",
       "expiresAt": "2026-12-01T12:12:15.181Z",
