@@ -29,12 +29,12 @@
       "customerTelegram": "",
       "notes": "",
       "userEmail": "",
-      "deviceId": "",
+      "deviceId": "AND-67241197a0a22f79",
       "revoked": false,
       "createdAt": "2026-12-01T05:53:51.497Z",
-      "activatedAt": null,
+      "activatedAt": "2026-12-01T05:54:01.333Z",
       "expiresAt": null,
-      "lastCheckAt": null
+      "lastCheckAt": "2026-12-01T05:54:01.333Z"
     }
   ]
 }
