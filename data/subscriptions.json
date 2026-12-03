@@ -10,13 +10,13 @@
       "customerName": "تجربه يوم",
       "customerTelegram": "",
       "notes": "",
-      "userEmail": "",
-      "deviceId": "",
+      "userEmail": "jjwj8678@gmail.com",
+      "deviceId": "AND-67241197a0a22f79",
       "revoked": false,
       "createdAt": "2026-12-03T10:47:36.068Z",
-      "activatedAt": null,
-      "expiresAt": null,
-      "lastCheckAt": null
+      "activatedAt": "2026-12-03T10:47:51.004Z",
+      "expiresAt": "2026-12-04T10:47:51.004Z",
+      "lastCheckAt": "2026-12-03T10:47:51.004Z"
     }
   ]
 }
