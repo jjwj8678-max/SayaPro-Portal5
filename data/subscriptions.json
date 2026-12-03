@@ -17,24 +17,6 @@
       "activatedAt": "2026-11-30T16:29:37.537Z",
       "expiresAt": "2026-12-30T16:29:37.537Z",
       "lastCheckAt": "2026-11-30T22:58:24.699Z"
-    },
-    {
-      "id": "858246d4-e950-4327-a757-a1a626f4c89f",
-      "code": "SAYA-LT-LSX8-2NHE",
-      "memberId": "ID-266917",
-      "plan": "LT",
-      "planLabel": "مدى الحياة",
-      "days": 0,
-      "customerName": "",
-      "customerTelegram": "",
-      "notes": "",
-      "userEmail": "",
-      "deviceId": "AND-67241197a0a22f79",
-      "revoked": false,
-      "createdAt": "2026-12-01T05:53:51.497Z",
-      "activatedAt": "2026-12-01T05:54:01.333Z",
-      "expiresAt": null,
-      "lastCheckAt": "2026-12-01T05:54:01.333Z"
     }
   ]
 }
