@@ -35,6 +35,24 @@
       "activatedAt": "2026-12-04T18:00:00.963Z",
       "expiresAt": null,
       "lastCheckAt": "2026-12-04T18:00:00.963Z"
+    },
+    {
+      "id": "d6be1791-eb72-4e73-97bf-95513db81cee",
+      "code": "SAYA-LT-6EGF-6FCT",
+      "memberId": "ID-259197",
+      "plan": "LT",
+      "planLabel": "مدى الحياة",
+      "days": 0,
+      "customerName": "بيبي",
+      "customerTelegram": "",
+      "notes": "",
+      "userEmail": "",
+      "deviceId": "",
+      "revoked": false,
+      "createdAt": "2026-12-05T21:19:43.892Z",
+      "activatedAt": null,
+      "expiresAt": null,
+      "lastCheckAt": null
     }
   ]
 }
