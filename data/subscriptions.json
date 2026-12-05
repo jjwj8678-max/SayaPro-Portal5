@@ -24,7 +24,7 @@
       "memberId": "ID-273055",
       "plan": "LT",
       "planLabel": "مدى الحياة",
-      "days": 0,
+      "days": 30,
       "customerName": "عمر",
       "customerTelegram": "",
       "notes": "",
@@ -33,7 +33,7 @@
       "revoked": false,
       "createdAt": "2026-12-04T17:58:06.527Z",
       "activatedAt": "2026-12-04T18:00:00.963Z",
-      "expiresAt": null,
+      "expiresAt": "2027-01-04T21:57:42.514Z",
       "lastCheckAt": "2026-12-05T21:55:34.716Z"
     },
     {
