@@ -19,24 +19,6 @@
       "lastCheckAt": "2026-12-03T10:47:51.004Z"
     },
     {
-      "id": "6a99e9d7-1e3b-4a11-9eba-85d97db101bc",
-      "code": "SAYA-LT-DNHF-X62T",
-      "memberId": "ID-273055",
-      "plan": "LT",
-      "planLabel": "مدى الحياة",
-      "days": 30,
-      "customerName": "عمر",
-      "customerTelegram": "",
-      "notes": "",
-      "userEmail": "jjwj8678@gmail.com",
-      "deviceId": "AND-67241197a0a22f79",
-      "revoked": false,
-      "createdAt": "2026-12-04T17:58:06.527Z",
-      "activatedAt": "2026-12-04T18:00:00.963Z",
-      "expiresAt": "2027-01-04T21:57:42.514Z",
-      "lastCheckAt": "2026-12-05T21:55:34.716Z"
-    },
-    {
       "id": "d6be1791-eb72-4e73-97bf-95513db81cee",
       "code": "SAYA-LT-6EGF-6FCT",
       "memberId": "ID-259197",
