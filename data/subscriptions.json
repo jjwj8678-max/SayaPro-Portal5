@@ -46,13 +46,13 @@
       "customerName": "Sajad",
       "customerTelegram": "",
       "notes": "",
-      "userEmail": "",
-      "deviceId": "",
+      "userEmail": "jjwj8678@gmail.com",
+      "deviceId": "AND-67241197a0a22f79",
       "revoked": false,
       "createdAt": "2026-12-05T21:58:48.804Z",
-      "activatedAt": null,
+      "activatedAt": "2026-12-08T21:34:17.482Z",
       "expiresAt": null,
-      "lastCheckAt": null
+      "lastCheckAt": "2026-12-08T21:34:17.482Z"
     }
   ]
 }
