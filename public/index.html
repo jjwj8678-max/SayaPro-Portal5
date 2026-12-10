@@ -227,7 +227,21 @@
       <div class="glass stat-card"><div class="stat-label">إجمالي الأكواد</div><div id="stTotal" class="stat-val">0</div></div>
       <div class="glass stat-card"><div class="stat-label">اشتراكات نشطة الآن</div><div id="stActive" class="stat-val" style="color:var(--green);">0</div></div>
       <div class="glass stat-card"><div class="stat-label">أكواد جاهزة (غير مستخدمة)</div><div id="stUnused" class="stat-val" style="color:var(--gold);">0</div></div>
-      <div class="glass stat-card"><div class="stat-label">منتهية / موقوفة</div><div id="stInactive" class="stat-val" style="color:var(--red);">0</div></div>
+      
+    <div class="glass panel" style="margin-bottom:16px;">
+      <div class="panel-title">
+        <span>إشعارات العائلة (Saya Alerts)</span>
+        <span id="notifCountBadge" style="font-size:11.5px;color:var(--muted);">0 إشعار</span>
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr;gap:10px;margin-bottom:10px;">
+        <input id="notifTitleInput" type="text" class="input" placeholder="عنوان الإشعار (مثلاً: أضفت أغاني جديدة للعائلة)..." />
+        <input id="notifBodyInput" type="text" class="input" placeholder="نص الإشعار الذي يظهر على شاشة الموبايل..." />
+      </div>
+      <button id="sendNotifBtn" type="button" class="btn btn-gold" style="padding:11px;font-size:13.5px;width:100%;">إرسال إشعار للعائلة الآن</button>
+      <div id="notifList" class="sub-list" style="margin-top:12px;max-height:240px;overflow-y:auto;"></div>
+    </div>
+
+    <div class="glass stat-card"><div class="stat-label">منتهية / موقوفة</div><div id="stInactive" class="stat-val" style="color:var(--red);">0</div></div>
     </section>
 
     <section class="glass panel">
@@ -321,6 +335,7 @@
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('dashView').classList.remove('hidden');
       loadKeys();
+      loadNotifications();
       if (pollTimer) clearInterval(pollTimer);
       pollTimer = setInterval(() => loadKeys(true), 15000);
     }
@@ -490,6 +505,66 @@
 
     if (getToken()) showDash();
     else showLogin();
+  
+    async function loadNotifications() {
+      try {
+        const { status, data } = await api('/api/notifications');
+        const listEl = document.getElementById('notifList');
+        const badgeEl = document.getElementById('notifCountBadge');
+        if (!listEl) return;
+        const items = (status === 200 && data && Array.isArray(data.notifications)) ? data.notifications : [];
+        if (badgeEl) badgeEl.textContent = items.length + ' إشعار';
+        if (!items.length) {
+          listEl.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px;">لا توجد إشعارات مرسلة بعد</div>';
+          return;
+        }
+        listEl.innerHTML = items.map(n => `
+          <div class="sub-item" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13.5px;color:#fff;">${esc(n.title)}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(n.body)}</div>
+              <div style="font-size:10.5px;color:var(--muted);opacity:0.75;margin-top:3px;">${fmtDate(n.createdAt)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteNotif('${esc(n.id)}')">حذف</button>
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    async function deleteNotif(id) {
+      const { status } = await api('/api/admin/notifications/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (status === 200) { showToast('تم حذف الإشعار'); loadNotifications(); }
+    }
+    window.deleteNotif = deleteNotif;
+
+    const sendNotifBtn = document.getElementById('sendNotifBtn');
+    if (sendNotifBtn) {
+      sendNotifBtn.addEventListener('click', async () => {
+        const titleEl = document.getElementById('notifTitleInput');
+        const bodyEl = document.getElementById('notifBodyInput');
+        const title = (titleEl.value || '').trim();
+        const body = (bodyEl.value || '').trim();
+        if (!title || !body) { showToast('اكتب عنوان ونص الإشعار أولاً'); return; }
+        sendNotifBtn.disabled = true;
+        try {
+          const { status, data } = await api('/api/admin/notifications', {
+            method: 'POST',
+            body: JSON.stringify({ title, body })
+          });
+          if (status === 201) {
+            titleEl.value = '';
+            bodyEl.value = '';
+            showToast('تم إرسال الإشعار للعائلة بنجاح');
+            loadNotifications();
+          } else {
+            showToast((data && data.message) || 'تعذّر إرسال الإشعار');
+          }
+        } finally {
+          sendNotifBtn.disabled = false;
+        }
+      });
+    }
+
   </script>
 </body>
 </html>

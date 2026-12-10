@@ -45,6 +45,53 @@ function verifyToken(req) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+
+async function loadGhJson(filePath, fallbackObj) {
+  if (!GH_TOKEN) return { data: fallbackObj, sha: null, noToken: true };
+  const url = `https://api.github.com/repos/${GH_REPO}/contents/${filePath}`;
+  const r = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${GH_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'SayaProPortal/2.0'
+    }
+  });
+  if (r.status === 404) return { data: fallbackObj, sha: null };
+  if (!r.ok) throw new Error('GitHub read error ' + r.status);
+  const j = await r.json();
+  const decoded = Buffer.from(j.content || '', 'base64').toString('utf8');
+  try {
+    return { data: JSON.parse(decoded || 'null') || fallbackObj, sha: j.sha };
+  } catch {
+    return { data: fallbackObj, sha: j.sha };
+  }
+}
+
+async function saveGhJson(filePath, dataObj, sha, msg) {
+  if (!GH_TOKEN) throw new Error('Missing GH_TOKEN');
+  const url = `https://api.github.com/repos/${GH_REPO}/contents/${filePath}`;
+  const content = Buffer.from(JSON.stringify(dataObj, null, 2), 'utf8').toString('base64');
+  const body = { message: msg || 'update ' + filePath, content };
+  if (sha) body.sha = sha;
+  const r = await fetch(url, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${GH_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'SayaProPortal/2.0'
+    },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('GitHub write error ' + r.status);
+}
+
+function hashAccountKey(rawKey) {
+  const norm = String(rawKey || '').trim().toLowerCase();
+  if (!norm || norm === 'guest') return '';
+  return crypto.createHash('sha256').update('saya-cloud-v1:' + norm).digest('hex').slice(0, 32);
+}
+
 async function loadDb() {
   if (!GH_TOKEN) return { db: { keys: [] }, sha: null, noToken: true };
   const url = `https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}`;
@@ -296,6 +343,81 @@ export default async (req) => {
           return jsonRes(200, { ok: true, item: enrich(rec) });
         }
       }
+    }
+
+
+    // === PUBLIC: FAMILY NOTIFICATIONS FEED ===
+    if (subPath === '/notifications' && req.method === 'GET') {
+      const { data } = await loadGhJson('data/notifications.json', { items: [] });
+      const items = Array.isArray(data.items) ? data.items.slice(0, 30) : [];
+      return jsonRes(200, { ok: true, notifications: items });
+    }
+
+    // === PUBLIC: CLOUD ACCOUNT SYNC (SAVE & LOAD) ===
+    if (subPath === '/cloud/save' && req.method === 'POST') {
+      const rawText = await req.text();
+      if (rawText.length > 480000) {
+        return jsonRes(413, { ok: false, message: 'حجم النسخة السحابية كبير جداً' });
+      }
+      let body = {};
+      try { body = JSON.parse(rawText || '{}'); } catch { return jsonRes(400, { ok: false, message: 'JSON غير صالح' }); }
+      const h = hashAccountKey(body.accountKey);
+      if (!h) return jsonRes(400, { ok: false, message: 'مفتاح الحساب مطلوب للمزامنة السحابية' });
+
+      const filePath = `data/cloud_users/${h}.json`;
+      const { sha } = await loadGhJson(filePath, {});
+      const profile = {
+        accountKey: String(body.accountKey || '').trim().slice(0, 120),
+        displayName: String(body.displayName || '').trim().slice(0, 80),
+        avatar: String(body.avatar || '').slice(0, 180000),
+        favorites: Array.isArray(body.favorites) ? body.favorites.slice(0, 120) : [],
+        playlists: Array.isArray(body.playlists) ? body.playlists.slice(0, 40) : [],
+        updatedAt: new Date().toISOString()
+      };
+      await saveGhJson(filePath, profile, sha, `cloud sync ${h.slice(0, 8)}`);
+      return jsonRes(200, { ok: true, updatedAt: profile.updatedAt });
+    }
+
+    if (subPath === '/cloud/load' && req.method === 'GET') {
+      const acct = u.searchParams.get('account') || '';
+      const h = hashAccountKey(acct);
+      if (!h) return jsonRes(400, { ok: false, message: 'مفتاح الحساب مطلوب' });
+      const filePath = `data/cloud_users/${h}.json`;
+      const { data, sha } = await loadGhJson(filePath, null);
+      if (!sha || !data) return jsonRes(200, { ok: true, found: false });
+      return jsonRes(200, { ok: true, found: true, profile: data });
+    }
+
+    // === ADMIN: SEND / DELETE FAMILY NOTIFICATIONS ===
+    if (subPath === '/admin/notifications' && req.method === 'POST') {
+      if (!verifyToken(req)) return jsonRes(401, { ok: false, message: 'غير مصرح' });
+      const body = await req.json().catch(() => ({}));
+      const title = String(body.title || '').trim().slice(0, 100);
+      const text = String(body.body || '').trim().slice(0, 400);
+      if (!title || !text) return jsonRes(400, { ok: false, message: 'اكتب عنوان ونص الإشعار' });
+
+      const { data, sha } = await loadGhJson('data/notifications.json', { items: [] });
+      const items = Array.isArray(data.items) ? data.items : [];
+      const item = {
+        id: 'n_' + Date.now() + '_' + randChars(4),
+        title,
+        body: text,
+        createdAt: new Date().toISOString()
+      };
+      items.unshift(item);
+      await saveGhJson('data/notifications.json', { items: items.slice(0, 30) }, sha, `notify: ${title.slice(0, 24)}`);
+      return jsonRes(201, { ok: true, item });
+    }
+
+    const nm = subPath.match(/^\/admin\/notifications\/([^/]+)$/);
+    if (nm && req.method === 'DELETE') {
+      if (!verifyToken(req)) return jsonRes(401, { ok: false, message: 'غير مصرح' });
+      const targetId = nm[1];
+      const { data, sha } = await loadGhJson('data/notifications.json', { items: [] });
+      const items = Array.isArray(data.items) ? data.items : [];
+      const next = items.filter(x => x.id !== targetId);
+      await saveGhJson('data/notifications.json', { items: next }, sha, `delete notif ${targetId}`);
+      return jsonRes(200, { ok: true });
     }
 
     return jsonRes(404, { ok: false, message: 'Not Found' });
