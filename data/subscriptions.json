@@ -1,24 +1,6 @@
 {
   "keys": [
     {
-      "id": "44e4e7cd-9b4f-4631-a173-ce31683941f1",
-      "code": "SAYA-D1-48EJ-XSCV",
-      "memberId": "ID-489315",
-      "plan": "D1",
-      "planLabel": "1 يوم",
-      "days": 1,
-      "customerName": "تجربه يوم",
-      "customerTelegram": "",
-      "notes": "",
-      "userEmail": "jjwj8678@gmail.com",
-      "deviceId": "AND-67241197a0a22f79",
-      "revoked": true,
-      "createdAt": "2026-12-03T10:47:36.068Z",
-      "activatedAt": "2026-12-03T10:47:51.004Z",
-      "expiresAt": "2026-12-04T10:47:51.004Z",
-      "lastCheckAt": "2026-12-03T10:47:51.004Z"
-    },
-    {
       "id": "6f0cb400-888b-4190-9e27-415042e5c46e",
       "code": "SAYA-LT-GJ6A-Q23M",
       "memberId": "ID-349240",
